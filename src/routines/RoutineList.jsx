@@ -1,0 +1,23 @@
+import React from "react";
+import { Link } from "react-router";
+
+function RoutineList({ routines }) {
+  return (
+    <ul>
+      {routines.map((routine) => (
+        <RoutineListItem key={routine.id} routine={routine} />
+      ))}
+    </ul>
+  );
+}
+
+function RoutineListItem({ routine }) {
+  return (
+    <li>
+      <Link to={`/routines/${routine.id}`}>
+        <p>{routine.name}</p>
+      </Link>
+    </li>
+  );
+}
+export default RoutineList;
